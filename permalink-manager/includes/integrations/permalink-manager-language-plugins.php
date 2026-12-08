@@ -476,6 +476,11 @@ class Permalink_Manager_Language_Plugins {
 		// Get the language code of the found post/term
 		$element_language_code = self::get_language_code( $element );
 
+		// Skip if the element does not have any language code
+		if ( empty( $element_language_code ) ) {
+			return $item_id;
+		}
+
 		// Try to get the detected language code if the query is already set
 		if ( defined( 'ICL_LANGUAGE_CODE' ) && empty( $no_query_set ) ) {
 			$detected_language_code = ICL_LANGUAGE_CODE;
@@ -662,10 +667,13 @@ class Permalink_Manager_Language_Plugins {
 		global $sitepress_settings, $polylang;
 
 		if ( ! empty( $element ) && empty( $language_code ) ) {
-			$language_code = self::get_language_code( $element, true );
+			$language_code     = self::get_language_code( $element );
+			$language_url_code = self::get_language_code( $element, true );
 
 			// Last instance - use language parameter from &_GET array
 			$language_code = ( is_admin() && empty( $language_code ) && ! empty( $_GET['lang'] ) ) ? sanitize_key( $_GET['lang'] ) : $language_code; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		} else {
+			$language_url_code = $language_code;
 		}
 
 		// Adjust URL base
@@ -710,7 +718,7 @@ class Permalink_Manager_Language_Plugins {
 				if ( $hide_prefix_for_default_lang && ( $default_language_code == $language_code ) ) {
 					return $base;
 				} else {
-					$base .= "/{$language_code}";
+					$base .= "/{$language_url_code}";
 				}
 			}
 		}
@@ -914,7 +922,7 @@ class Permalink_Manager_Language_Plugins {
 		} else if ( ! empty( $_POST['action'] ) && $_POST['action'] == 'pm_save_permalink' && defined( 'ICL_LANGUAGE_CODE' ) ) {
 			$language_code = ICL_LANGUAGE_CODE;
 		} else {
-			$language_code = self::get_language_code( $element, true );
+			$language_code = self::get_language_code( $element );
 		}
 		// phpcs:enable WordPress.Security.NonceVerification.Recommended, WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash
 

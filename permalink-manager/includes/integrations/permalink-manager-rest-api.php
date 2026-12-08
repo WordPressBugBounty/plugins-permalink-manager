@@ -220,7 +220,7 @@ class Permalink_Manager_REST_API {
 			'type'        => 'object',
 			'context'     => array( 'view', 'edit' ),
 			'properties'  => array(
-				'custom-permalink'  => array(
+				'custom_permalink'  => array(
 					'description' => __( 'Custom permalink assigned to this element.', 'permalink-manager' ),
 					'type'        => 'string',
 				),

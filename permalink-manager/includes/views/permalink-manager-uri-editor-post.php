@@ -330,7 +330,6 @@ class Permalink_Manager_URI_Editor_Post extends WP_List_Table {
 		$orderby = ( ! empty( $_GET['orderby'] ) ) ? sanitize_sql_orderby( wp_unslash( $_GET['orderby'] ) ) : 'post_title';
 		$order   = ( ! empty( $_GET['order'] ) ) ? sanitize_sql_orderby( wp_unslash( $_GET['order'] ) ) : 'asc';
 		$result  = strnatcasecmp( $a[ $orderby ], $b[ $orderby ] );
-
 		// phpcs:enable
 
 		return ( $order === 'asc' ) ? $result : - $result;

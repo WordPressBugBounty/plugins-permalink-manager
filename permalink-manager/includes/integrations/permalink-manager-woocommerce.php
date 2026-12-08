@@ -34,6 +34,11 @@ class Permalink_Manager_WooCommerce {
 					}
 
 					add_filter( 'request', 'Permalink_Manager_Pro_Functions::woocommerce_detect_coupon_code', 1, 1 );
+
+					// Keep the coupon in the cart until the minimum spend is reached
+					add_filter( 'woocommerce_coupon_validate_minimum_amount', 'Permalink_Manager_Pro_Functions::woocommerce_coupon_skip_minimum_amount', 10, 2 );
+					add_filter( 'woocommerce_coupon_get_amount', 'Permalink_Manager_Pro_Functions::woocommerce_coupon_minimum_amount_discount', 10, 2 );
+					add_filter( 'woocommerce_coupon_get_free_shipping', 'Permalink_Manager_Pro_Functions::woocommerce_coupon_minimum_amount_discount', 10, 2 );
 				}
 			} else {
 				add_filter( 'permalink_manager_disabled_post_types', array( $this, 'woocommerce_coupon_uris' ), 9, 1 );

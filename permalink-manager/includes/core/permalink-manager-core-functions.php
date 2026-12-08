@@ -764,9 +764,9 @@ class Permalink_Manager_Core_Functions {
 				$redirect_type = ( ! empty( $correct_permalink ) ) ? 'custom_redirect' : $redirect_type;
 			}
 
-			// Ignore WP-Content links
+			// Ignore WP-Content & random links
 			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Ignored because superglobals are only read for internal URL string comparison, not output or DB execution.
-			if ( strpos( $_SERVER['REQUEST_URI'], '/wp-content' ) !== false ) {
+			if ( strpos( $_SERVER['REQUEST_URI'], '/wp-content' ) !== false || ! empty( $wp_query->query_vars['random'] ) ) {
 				return;
 			}
 
