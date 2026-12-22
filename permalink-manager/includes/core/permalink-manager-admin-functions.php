@@ -210,16 +210,28 @@ class Permalink_Manager_Admin_Functions {
 	}
 
 	/**
-	 * Check if URI Editor should be displayed for current user
+	 * Check if the current user can edit custom permalinks
+	 *
+	 * @param int|null $object_id Post or term ID. If null, only the "URI Editor role capability" setting is checked
+	 * @param bool $is_term
 	 *
 	 * @return bool
 	 */
-	public static function current_user_can_edit_uris() {
+	public static function current_user_can_edit_uris( $object_id = null, $is_term = false ) {
 		global $permalink_manager_options;
 
+		// 1. Plugin-wide capability ("URI Editor role capability" setting)
 		$edit_uris_cap = ( ! empty( $permalink_manager_options['general']['edit_uris_cap'] ) ) ? $permalink_manager_options['general']['edit_uris_cap'] : 'publish_posts';
+		$can_edit_uris = current_user_can( $edit_uris_cap );
 
-		return current_user_can( $edit_uris_cap );
+		if ( $can_edit_uris && $object_id !== null ) {
+			$meta_cap = ( $is_term ) ? 'edit_term' : 'edit_post';
+
+			// 2. Element-specific capability (only if a post or term is provided)
+			return current_user_can( $meta_cap, (int) $object_id );
+		} else {
+			return $can_edit_uris;
+		}
 	}
 
 	/**

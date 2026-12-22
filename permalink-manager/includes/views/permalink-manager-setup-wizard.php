@@ -589,6 +589,14 @@ class Permalink_Manager_Setup_Wizard {
                         'lite'  => false,
                 ),
                 array(
+                        'label' => esc_html__( 'WP-CLI support', 'permalink-manager' ),
+                        'lite'  => false,
+                ),
+                array(
+                        'label' => esc_html__( 'AI agent support (WordPress Abilities API & MCP)', 'permalink-manager' ),
+                        'lite'  => false,
+                ),
+                array(
                         'label' => esc_html__( 'Priority support from the developer', 'permalink-manager' ),
                         'lite'  => false,
                 ),

@@ -254,9 +254,9 @@ class Permalink_Manager_Tools {
 				'type'      => 'select',
 				'container' => 'row',
 				'choices'   => array(
-					'custom_uris' => __( 'Regenerate custom permalinks', 'permalink-manager' ),
-					'slugs'       => __( 'Regenerate native slugs', 'permalink-manager' ),
-					'native'      => __( 'Use original URLs as custom permalinks', 'permalink-manager' )
+					'custom_uris'         => __( 'Regenerate custom permalinks', 'permalink-manager' ),
+					'slugs'               => __( 'Regenerate native slugs', 'permalink-manager' ),
+					'restore_native_uris' => __( 'Use original URLs as custom permalinks', 'permalink-manager' )
 				),
 			),
 			'content_type'  => array(

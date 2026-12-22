@@ -576,7 +576,7 @@ class Permalink_Manager_UI_Elements {
 			$id          = $element_id = $element->ID;
 			$native_slug = $element->post_name;
 
-			$auto_update_val = get_post_meta( $id, "auto_update_uri", true );
+			$auto_update_val = Permalink_Manager_URI_Functions::get_auto_update( $id, false, false );
 
 			$is_draft          = ( ! empty( $element->post_status ) && ( in_array( $element->post_status, array( 'draft', 'auto-draft' ) ) ) ) ? true : false;
 			$is_draft_excluded = Permalink_Manager_Helper_Functions::is_draft_excluded( $element );
@@ -596,7 +596,7 @@ class Permalink_Manager_UI_Elements {
 			$element_id  = "tax-{$id}";
 			$native_slug = $element->slug;
 
-			$auto_update_val = get_term_meta( $id, "auto_update_uri", true );
+			$auto_update_val = Permalink_Manager_URI_Functions::get_auto_update( $id, true, false );
 
 			// Get URIs
 			$uri         = Permalink_Manager_URI_Functions_Tax::get_term_uri( $element->term_id, true );
@@ -620,7 +620,7 @@ class Permalink_Manager_UI_Elements {
 			$html .= "</div>";
 		} else {
 			// Auto-update settings
-			$auto_update_def_val = $permalink_manager_options["general"]["auto_update_uris"];
+			$auto_update_def_val = Permalink_Manager_URI_Functions::get_global_auto_update();
 
 			if ( $auto_update_def_val == 1 ) {
 				$auto_update_def_label = __( "Auto-update \"Custom permalink\"", "permalink-manager" );

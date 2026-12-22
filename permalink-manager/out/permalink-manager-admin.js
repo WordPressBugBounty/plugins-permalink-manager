@@ -518,6 +518,9 @@ jQuery(document).ready(function () {
                         jQuery('#permalink-manager #tools').after(data.html);
                     } else {
                         jQuery(table_dom).append(jQuery(table).find('tbody').html());
+
+                        // Each chunk is numbered separately, so set the odd/even classes again for the whole table
+                        jQuery(table_dom).find('tbody tr').removeClass('alternate').filter(':even').addClass('alternate');
                     }
                 }
 

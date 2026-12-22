@@ -63,10 +63,12 @@ class Permalink_Manager_URI_Functions {
 	/**
 	 * Save single custom permalink to the custom permalinks array
 	 *
-	 * @param int|string $element
+	 * @param WP_Post|WP_Term|int|string $element
 	 * @param string $element_uri
 	 * @param bool $is_tax
 	 * @param bool $db_save
+	 *
+	 * @return string|false The saved custom permalink or false if it was not saved
 	 */
 	public static function save_single_uri( $element, $element_uri = null, $is_tax = false, $db_save = false ) {
 		global $permalink_manager_uris;
@@ -74,14 +76,20 @@ class Permalink_Manager_URI_Functions {
 		// Get the element key
 		list( $element_id, $is_term, $array_index ) = self::get_single_uri_key( $element, $is_tax );
 
-		// Save the custom permalink if the URI is not empty
-		if ( ! empty( $array_index ) && ! empty( $element_uri ) ) {
-			$permalink_manager_uris[ $array_index ] = Permalink_Manager_Helper_Functions::sanitize_title( $element_uri, true );
+		$new_uri = ( ! empty( $element_uri ) ) ? Permalink_Manager_Helper_Functions::sanitize_title( $element_uri, true ) : '';
 
-			if ( $db_save ) {
-				self::save_all_uris( $permalink_manager_uris );
-			}
+		// Save the custom permalink if the URI is not empty
+		if ( empty( $array_index ) || empty( $new_uri ) ) {
+			return false;
 		}
+
+		$permalink_manager_uris[ $array_index ] = $new_uri;
+
+		if ( $db_save ) {
+			self::save_all_uris( $permalink_manager_uris );
+		}
+
+		return $new_uri;
 	}
 
 	/**
@@ -142,6 +150,79 @@ class Permalink_Manager_URI_Functions {
 		}
 
 		return $found;
+	}
+
+	/**
+	 * Get the global "Permalink update" (auto-update) mode
+	 *
+	 * @return int 0 (don't auto-update), 1 (auto-update) or 2 (disable custom permalinks)
+	 */
+	public static function get_global_auto_update() {
+		global $permalink_manager_options;
+
+		return ( ! empty( $permalink_manager_options['general']['auto_update_uris'] ) ) ? (int) $permalink_manager_options['general']['auto_update_uris'] : 0;
+	}
+
+	/**
+	 * Get the "Permalink update" (auto-update) mode of specific post or term
+	 *
+	 * @param WP_Post|WP_Term|int|string $element
+	 * @param bool $is_tax
+	 * @param bool $use_global If true, the global mode is returned if the post or term uses the global settings
+	 *
+	 * @return int -2, -1, 0 (use the global mode, only if $use_global is false), 1 (auto-update) or 2 (disable custom permalink)
+	 */
+	public static function get_auto_update( $element, $is_tax = false, $use_global = true ) {
+		// Get the element key
+		list( $element_id, $is_term ) = self::get_single_uri_key( $element, $is_tax );
+
+		if ( empty( $element_id ) ) {
+			$value = 0;
+		} else {
+			$value = (int) ( ( $is_term ) ? get_term_meta( (int) $element_id, 'auto_update_uri', true ) : get_post_meta( (int) $element_id, 'auto_update_uri', true ) );
+		}
+
+		if ( $value === 0 && $use_global ) {
+			$value = self::get_global_auto_update();
+		}
+
+		return $value;
+	}
+
+	/**
+	 * Set the "Permalink update" (auto-update) mode of specific post or term
+	 *
+	 * @param WP_Post|WP_Term|int|string $element
+	 * @param int $state -2, -1, 0 (use the global mode), 1 (auto-update) or 2 (disable custom permalink)
+	 * @param bool $is_tax
+	 *
+	 * @return bool False if the element or the mode is not valid
+	 */
+	public static function set_auto_update( $element, $state, $is_tax = false ) {
+		// Get the element key
+		list( $element_id, $is_term ) = self::get_single_uri_key( $element, $is_tax );
+
+		$state = (int) $state;
+
+		if ( empty( $element_id ) || ! in_array( $state, array( - 2, - 1, 0, 1, 2 ), true ) ) {
+			return false;
+		}
+
+		if ( $is_term ) {
+			if ( $state === 0 ) {
+				delete_term_meta( (int) $element_id, 'auto_update_uri' );
+			} else {
+				update_term_meta( (int) $element_id, 'auto_update_uri', $state );
+			}
+		} else {
+			if ( $state === 0 ) {
+				delete_post_meta( (int) $element_id, 'auto_update_uri' );
+			} else {
+				update_post_meta( (int) $element_id, 'auto_update_uri', $state );
+			}
+		}
+
+		return true;
 	}
 
 	/**
@@ -221,14 +302,15 @@ class Permalink_Manager_URI_Functions {
 	 * Save the array with custom permalinks
 	 *
 	 * @param array $updated_uris
+	 * @param bool $allow_empty Save the array even if it is empty (e.g. after the last custom permalink was removed)
 	 */
-	public static function save_all_uris( $updated_uris = null ) {
+	public static function save_all_uris( $updated_uris = null, $allow_empty = false ) {
 		if ( is_null( $updated_uris ) ) {
 			global $permalink_manager_uris;
 			$updated_uris = $permalink_manager_uris;
 		}
 
-		if ( is_array( $updated_uris ) && ! empty( $updated_uris ) ) {
+		if ( is_array( $updated_uris ) && ( ! empty( $updated_uris ) || $allow_empty ) ) {
 			update_option( 'permalink-manager-uris', $updated_uris, false );
 		}
 	}

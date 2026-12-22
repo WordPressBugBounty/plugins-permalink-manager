@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-13 09:34+0000\n"
+"POT-Creation-Date: 2026-12-21 21:25+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: \n"
@@ -20,8 +20,30 @@ msgid ""
 "contact@permalinkmanager.pro</a>."
 msgstr ""
 
+#. %s is the element key provided by the user.
+#: includes/core/permalink-manager-bulk-functions.php:90
+#, php-format
+msgid ""
+"\"%s\" is not a valid element. Use the post ID (e.g. 123) or the term ID "
+"prefixed with \"tax-\" (e.g. tax-45)."
+msgstr ""
+
 #: includes/integrations/permalink-manager-third-parties.php:332
 msgid "\"Custom Permalinks\" URIs were imported!"
+msgstr ""
+
+#: includes/integrations/permalink-manager-abilities.php:201
+msgid ""
+"\"custom_uris\" regenerates the custom permalinks from the permastructure "
+"settings, \"slugs\" regenerates the native slugs from titles, "
+"\"restore_native_uris\" uses the original WordPress permalinks as custom "
+"permalinks."
+msgstr ""
+
+#: includes/integrations/permalink-manager-abilities.php:187
+msgid ""
+"\"custom_uris\" replaces the string in custom permalinks, \"slugs\" in "
+"native WordPress slugs."
 msgstr ""
 
 #: includes/views/permalink-manager-settings.php:152
@@ -42,6 +64,58 @@ msgstr ""
 msgid "%1$d Custom URIs and %2$d Custom Redirects were removed!"
 msgstr ""
 
+#. %d is the number of items.
+#: includes/integrations/permalink-manager-wp-cli.php:163
+msgid "%d item was updated."
+msgid_plural "%d items were updated."
+msgstr[0] ""
+msgstr[1] ""
+
+#. %d is the number of items.
+#: includes/integrations/permalink-manager-wp-cli.php:160
+msgid "%d item would be updated (dry run)."
+msgid_plural "%d items would be updated (dry run)."
+msgstr[0] ""
+msgstr[1] ""
+
+#. %s is the element key.
+#: includes/integrations/permalink-manager-wp-cli.php:455
+#, php-format
+msgid "%s (redirect)"
+msgstr ""
+
+#. %s is the element label.
+#: includes/integrations/permalink-manager-wp-cli.php:307
+#, php-format
+msgid "%s has no custom permalink."
+msgstr ""
+
+#. %s is the element label.
+#: includes/core/permalink-manager-bulk-functions.php:200
+#, php-format
+msgid ""
+"%s has the custom permalink disabled in the \"Permalink update\" setting. "
+"Use the \"force\" option to save it anyway and enable the custom permalink "
+"for it."
+msgstr ""
+
+#. %s is the element label.
+#: includes/core/permalink-manager-bulk-functions.php:179
+#, php-format
+msgid ""
+"%s is excluded from Permalink Manager (disabled content type or excluded ID)."
+msgstr ""
+
+#. %s is the element label.
+#: includes/core/permalink-manager-bulk-functions.php:197
+#, php-format
+msgid ""
+"%s uses the \"Auto-update\" mode, so any manual change to its custom "
+"permalink would be overwritten the next time it is saved. Use the \"force\" "
+"option to save it anyway and turn off the auto-update for it, so the change "
+"is kept."
+msgstr ""
+
 #. %s is the name of the data field that was removed
 #: includes/core/permalink-manager-actions.php:555
 #, php-format
@@ -60,11 +134,11 @@ msgstr ""
 msgid "-- Use predefined words list --"
 msgstr ""
 
-#: includes/views/permalink-manager-setup-wizard.php:660
+#: includes/views/permalink-manager-setup-wizard.php:668
 msgid "100,000+ active installs"
 msgstr ""
 
-#: includes/views/permalink-manager-setup-wizard.php:662
+#: includes/views/permalink-manager-setup-wizard.php:670
 msgid "14-day money-back guarantee"
 msgstr ""
 
@@ -76,7 +150,7 @@ msgstr ""
 msgid "302 redirect"
 msgstr ""
 
-#: includes/views/permalink-manager-setup-wizard.php:658
+#: includes/views/permalink-manager-setup-wizard.php:666
 msgid "4.8/5 on WordPress.org"
 msgstr ""
 
@@ -160,6 +234,12 @@ msgid ""
 "permalink \"<em>shop/sample-product</em>\"."
 msgstr ""
 
+#: includes/integrations/permalink-manager-abilities.php:251
+msgid ""
+"Abilities that read or modify the custom permalinks and redirects of posts "
+"and terms."
+msgstr ""
+
 #: includes/views/permalink-manager-setup-wizard.php:576
 msgid "Add custom fields to permalinks (ACF, Pods, JetEngine, Toolset)"
 msgstr ""
@@ -198,17 +278,21 @@ msgstr ""
 msgid "Advanced settings"
 msgstr ""
 
-#: includes/views/permalink-manager-uri-editor-post.php:189
+#: includes/views/permalink-manager-setup-wizard.php:596
+msgid "AI agent support (WordPress Abilities API & MCP)"
+msgstr ""
+
+#: includes/views/permalink-manager-uri-editor-post.php:192
 msgid "All dates"
 msgstr ""
 
-#: includes/views/permalink-manager-setup-wizard.php:644
+#: includes/views/permalink-manager-setup-wizard.php:652
 msgid ""
 "All existing settings and custom permalinks are preserved when upgrading to "
 "the Pro version."
 msgstr ""
 
-#: includes/integrations/permalink-manager-language-plugins.php:751
+#: includes/integrations/permalink-manager-language-plugins.php:827
 msgid "All languages"
 msgstr ""
 
@@ -271,8 +355,12 @@ msgstr ""
 msgid "Auto-update custom permalinks"
 msgstr ""
 
-#: includes/integrations/permalink-manager-rest-api.php:243
+#: includes/integrations/permalink-manager-rest-api.php:214
 msgid "Auto-update URI setting (-2, -1, 0, 1, 2) assigned to this element."
+msgstr ""
+
+#: includes/integrations/permalink-manager-abilities.php:118
+msgid "Auto-update URI setting (-2, -1, 0, 1, 2)."
 msgstr ""
 
 #: includes/views/permalink-manager-setup-wizard.php:556
@@ -327,11 +415,23 @@ msgstr ""
 msgid "Change category & custom taxonomy permalinks"
 msgstr ""
 
+#: includes/integrations/permalink-manager-abilities.php:335
+msgid ""
+"Changes the custom permalink of a single post or term. If the custom "
+"permalink is already used by another element, a numeric suffix (e.g. \"-2\") "
+"is appended unless \"allow_duplicate\" is true. If the \"Permalink update\" "
+"setting of the element is \"Auto-update\" (the custom permalink is "
+"regenerated every time the element is saved) or \"Disable custom permalink\","
+" the custom permalink is not changed unless \"force\" is true. If \"Save old "
+"custom permalinks as extra redirects\" is enabled, the previous permalink "
+"keeps working as a redirect."
+msgstr ""
+
 #: includes/core/permalink-manager-pro-functions.php:32
 msgid "Chinese"
 msgstr ""
 
-#: includes/core/permalink-manager-uri-functions-tax.php:488
+#: includes/core/permalink-manager-uri-functions-tax.php:495
 msgid "Clear/leave the field empty to use the default permalink."
 msgstr ""
 
@@ -372,15 +472,15 @@ msgstr ""
 msgid "Count"
 msgstr ""
 
-#: includes/core/permalink-manager-pro-functions.php:407
+#: includes/core/permalink-manager-pro-functions.php:424
 msgid "Coupon Full URL"
 msgstr ""
 
-#: includes/core/permalink-manager-pro-functions.php:370
+#: includes/core/permalink-manager-pro-functions.php:387
 msgid "Coupon Link"
 msgstr ""
 
-#: includes/core/permalink-manager-pro-functions.php:394
+#: includes/core/permalink-manager-pro-functions.php:411
 msgid "Coupon URI"
 msgstr ""
 
@@ -388,8 +488,8 @@ msgstr ""
 msgid "Custom fields"
 msgstr ""
 
-#: includes/integrations/permalink-manager-language-plugins.php:1014
-#: includes/core/permalink-manager-uri-functions-tax.php:487
+#: includes/integrations/permalink-manager-language-plugins.php:1090
+#: includes/core/permalink-manager-uri-functions-tax.php:494
 msgid "Custom Permalink"
 msgstr ""
 
@@ -400,13 +500,39 @@ msgstr ""
 #: includes/views/permalink-manager-ui-elements.php:673
 #: includes/views/permalink-manager-ui-elements.php:788
 #: includes/views/permalink-manager-uri-editor-post.php:67
-#: includes/core/permalink-manager-uri-functions-post.php:720
-#: includes/core/permalink-manager-uri-functions-tax.php:522
+#: includes/core/permalink-manager-uri-functions-post.php:732
+#: includes/core/permalink-manager-uri-functions-tax.php:529
 msgid "Custom permalink"
 msgstr ""
 
-#: includes/integrations/permalink-manager-rest-api.php:224
+#: includes/integrations/permalink-manager-rest-api.php:195
 msgid "Custom permalink assigned to this element."
+msgstr ""
+
+#: includes/integrations/permalink-manager-abilities.php:115
+msgid "Custom permalink generated from the permastructure settings."
+msgstr ""
+
+#. 1: Element label, 2: Old custom permalink, 3: New custom permalink.
+#: includes/integrations/permalink-manager-wp-cli.php:78
+#, php-format
+msgid "Custom permalink of %1$s changed from \"%2$s\" to \"%3$s\"."
+msgstr ""
+
+#. %s is the element label.
+#: includes/integrations/permalink-manager-wp-cli.php:81
+#, php-format
+msgid "Custom permalink of %s was not changed."
+msgstr ""
+
+#. %s is the element label.
+#: includes/integrations/permalink-manager-wp-cli.php:315
+#, php-format
+msgid "Custom permalink of %s was removed."
+msgstr ""
+
+#: includes/integrations/permalink-manager-abilities.php:114
+msgid "Custom permalink saved for this element (empty if not set)."
 msgstr ""
 
 #: includes/views/permalink-manager-tools.php:52
@@ -453,7 +579,7 @@ msgid ""
 "target=\"_blank\">Permalink Manager Pro</a>."
 msgstr ""
 
-#: includes/integrations/permalink-manager-woocommerce.php:321
+#: includes/integrations/permalink-manager-woocommerce.php:326
 msgid "Custom URI"
 msgstr ""
 
@@ -497,6 +623,10 @@ msgstr ""
 
 #: includes/views/permalink-manager-permastructures.php:160
 msgid "Default permastructure"
+msgstr ""
+
+#: includes/integrations/permalink-manager-abilities.php:366
+msgid "Delete Permalinks"
 msgstr ""
 
 #: includes/views/permalink-manager-settings.php:192
@@ -557,8 +687,9 @@ msgid ""
 "You can also use a predefined list (available in 21 languages)."
 msgstr ""
 
-#: includes/views/permalink-manager-uri-editor-tax.php:105
-#: includes/views/permalink-manager-uri-editor-post.php:153
+#: includes/views/permalink-manager-uri-editor-tax.php:109
+#: includes/views/permalink-manager-uri-editor-post.php:156
+#: includes/views/permalink-manager-uri-editor-post.php:156
 msgid "Edit"
 msgstr ""
 
@@ -580,6 +711,12 @@ msgstr ""
 
 #: includes/views/permalink-manager-settings.php:276
 msgid "Editor (publish_pages)"
+msgstr ""
+
+#. %s is the element key provided by the user.
+#: includes/core/permalink-manager-bulk-functions.php:103
+#, php-format
+msgid "Element \"%s\" does not exist."
 msgstr ""
 
 #: includes/views/permalink-manager-pro-addons.php:147
@@ -658,13 +795,17 @@ msgstr ""
 msgid "External redirects"
 msgstr ""
 
-#: includes/integrations/permalink-manager-rest-api.php:327
+#: includes/integrations/permalink-manager-rest-api.php:298
 msgid ""
 "External REST access to Permalink Manager fields is available only in the "
 "Pro version."
 msgstr ""
 
-#: includes/integrations/permalink-manager-rest-api.php:233
+#: includes/integrations/permalink-manager-abilities.php:120
+msgid "External URL this element redirects to."
+msgstr ""
+
+#: includes/integrations/permalink-manager-rest-api.php:204
 msgid "External URL this element should redirect to."
 msgstr ""
 
@@ -677,21 +818,29 @@ msgstr ""
 msgid "Extra redirects (aliases)"
 msgstr ""
 
+#: includes/integrations/permalink-manager-abilities.php:119
+msgid "Extra redirects pointing to this element."
+msgstr ""
+
 #: includes/views/permalink-manager-permastructures.php:140
 msgid "Extra settings"
 msgstr ""
 
-#: includes/views/permalink-manager-setup-wizard.php:614
+#: includes/views/permalink-manager-setup-wizard.php:622
 msgid "Feature"
 msgstr ""
 
-#: includes/views/permalink-manager-uri-editor-tax.php:167
-#: includes/views/permalink-manager-uri-editor-post.php:211
+#: includes/views/permalink-manager-uri-editor-tax.php:170
+#: includes/views/permalink-manager-uri-editor-post.php:214
 msgid "Filter"
 msgstr ""
 
 #: includes/views/permalink-manager-tools.php:40
 msgid "Find & Replace"
+msgstr ""
+
+#: includes/integrations/permalink-manager-abilities.php:465
+msgid "Find & Replace in Permalinks"
 msgstr ""
 
 #: includes/views/permalink-manager-tools.php:162
@@ -739,6 +888,10 @@ msgstr ""
 msgid "French"
 msgstr ""
 
+#: includes/integrations/permalink-manager-abilities.php:117
+msgid "Full URL currently used by this element."
+msgstr ""
+
 #: includes/views/permalink-manager-settings.php:45
 msgid "General settings"
 msgstr ""
@@ -749,6 +902,10 @@ msgstr ""
 
 #: includes/views/permalink-manager-pro-addons.php:101
 msgid "Get license information"
+msgstr ""
+
+#: includes/integrations/permalink-manager-abilities.php:318
+msgid "Get Permalink"
 msgstr ""
 
 #: includes/views/permalink-manager-settings.php:255
@@ -935,15 +1092,15 @@ msgstr ""
 msgid "Important notices"
 msgstr ""
 
-#: includes/views/permalink-manager-setup-wizard.php:626
+#: includes/views/permalink-manager-setup-wizard.php:634
 msgid "Included in Lite"
 msgstr ""
 
-#: includes/views/permalink-manager-setup-wizard.php:634
+#: includes/views/permalink-manager-setup-wizard.php:642
 msgid "Included in Pro"
 msgstr ""
 
-#: includes/views/permalink-manager-uri-editor-post.php:109
+#: includes/views/permalink-manager-uri-editor-post.php:111
 msgid "Inherit (Attachment)"
 msgstr ""
 
@@ -956,9 +1113,29 @@ msgstr ""
 msgid "Instructions"
 msgstr ""
 
-#: includes/integrations/permalink-manager-rest-api.php:317
-#: includes/integrations/permalink-manager-rest-api.php:322
+#: includes/core/permalink-manager-helper-functions.php:879
+msgid "Invalid characters in REGEX formula."
+msgstr ""
+
+#. 1: Selected mode, 2: List of allowed modes.
+#: includes/core/permalink-manager-bulk-functions.php:360
+#, php-format
+msgid "Invalid mode \"%1$s\". Allowed values: %2$s"
+msgstr ""
+
+#: includes/integrations/permalink-manager-rest-api.php:288
+#: includes/integrations/permalink-manager-rest-api.php:293
 msgid "Invalid object supplied."
+msgstr ""
+
+#: includes/core/permalink-manager-bulk-functions.php:374
+msgid "Invalid operation."
+msgstr ""
+
+#. 1: List of invalid post types/taxonomies, 2: List of allowed post types/taxonomies.
+#: includes/core/permalink-manager-bulk-functions.php:62
+#, php-format
+msgid "Invalid or disabled content type(s): %1$s. Allowed values: %2$s"
 msgstr ""
 
 #: includes/core/permalink-manager-pro-functions.php:41
@@ -977,7 +1154,7 @@ msgstr ""
 msgid "Korean"
 msgstr ""
 
-#: includes/integrations/permalink-manager-language-plugins.php:720
+#: includes/integrations/permalink-manager-language-plugins.php:796
 msgid "Language"
 msgstr ""
 
@@ -989,6 +1166,14 @@ msgstr ""
 #: includes/views/permalink-manager-setup-wizard.php:484
 #: includes/views/permalink-manager-pro-addons.php:100
 msgid "License key"
+msgstr ""
+
+#: includes/integrations/permalink-manager-abilities.php:392
+msgid "Limit the list to posts or terms."
+msgstr ""
+
+#: includes/integrations/permalink-manager-abilities.php:426
+msgid "List Duplicated Permalinks"
 msgstr ""
 
 #: includes/views/permalink-manager-debug.php:80
@@ -1003,7 +1188,7 @@ msgstr ""
 msgid "List of external redirects set-up by this plugin."
 msgstr ""
 
-#: includes/integrations/permalink-manager-rest-api.php:228
+#: includes/integrations/permalink-manager-rest-api.php:199
 msgid "List of extra/standard redirects pointing to this element."
 msgstr ""
 
@@ -1023,7 +1208,11 @@ msgstr ""
 msgid "List of updated items"
 msgstr ""
 
-#: includes/views/permalink-manager-setup-wizard.php:615
+#: includes/integrations/permalink-manager-abilities.php:387
+msgid "List Permalinks"
+msgstr ""
+
+#: includes/views/permalink-manager-setup-wizard.php:623
 msgid "Lite"
 msgstr ""
 
@@ -1078,12 +1267,20 @@ msgstr ""
 msgid "No \"Custom Permalinks\" URIs were imported!"
 msgstr ""
 
+#: includes/integrations/permalink-manager-abilities.php:579
+msgid "No custom permalink is set."
+msgstr ""
+
 #: includes/core/permalink-manager-actions.php:172
 msgid "No Custom URIs or Custom Redirects were removed!"
 msgstr ""
 
 #: includes/views/permalink-manager-pro-addons.php:219
 msgid "No custom URIs to import"
+msgstr ""
+
+#: includes/integrations/permalink-manager-wp-cli.php:465
+msgid "No duplicated custom permalinks or redirects were found."
 msgstr ""
 
 #: includes/views/permalink-manager-settings.php:270
@@ -1102,7 +1299,7 @@ msgstr ""
 msgid "Norwegian"
 msgstr ""
 
-#: includes/views/permalink-manager-setup-wizard.php:629
+#: includes/views/permalink-manager-setup-wizard.php:637
 msgid "Not included in Lite"
 msgstr ""
 
@@ -1126,6 +1323,12 @@ msgstr ""
 msgid "Old URI"
 msgstr ""
 
+#: includes/integrations/permalink-manager-abilities.php:182
+msgid ""
+"Only return the changes without saving them. Default: true. Set to false to "
+"apply the changes."
+msgstr ""
+
 #. %s: WordPress.org docs reference
 #: includes/views/permalink-manager-settings.php:277
 #, php-format
@@ -1137,6 +1340,10 @@ msgstr ""
 
 #: includes/views/permalink-manager-ui-elements.php:702
 msgid "Original WordPress permalink (redirected):"
+msgstr ""
+
+#: includes/integrations/permalink-manager-abilities.php:116
+msgid "Original WordPress permalink."
 msgstr ""
 
 #: includes/views/permalink-manager-ui-elements.php:702
@@ -1155,7 +1362,7 @@ msgstr ""
 msgid "Permalink formats & bulk URL updates"
 msgstr ""
 
-#: includes/core/permalink-manager-actions.php:742
+#: includes/core/permalink-manager-actions.php:731
 msgid "Permalink is already in use, please select another one!"
 msgstr ""
 
@@ -1163,11 +1370,11 @@ msgstr ""
 #: includes/integrations/permalink-manager-third-parties.php:446
 #: includes/integrations/permalink-manager-third-parties.php:694
 #: includes/integrations/permalink-manager-gutenberg.php:46
+#: includes/integrations/permalink-manager-abilities.php:250
 #: includes/views/permalink-manager-ui-elements.php:650
 #: includes/views/permalink-manager-ui-elements.php:655
 #: includes/views/permalink-manager-ui-elements.php:656
 #: includes/views/permalink-manager-ui-elements.php:785
-#: includes/core/permalink-manager-gutenberg.php:46
 #: includes/core/permalink-manager-admin-functions.php:119
 #: includes/core/permalink-manager-admin-functions.php:119
 msgid "Permalink Manager"
@@ -1185,7 +1392,7 @@ msgid ""
 "slugs or actual titles."
 msgstr ""
 
-#: includes/integrations/permalink-manager-rest-api.php:219
+#: includes/integrations/permalink-manager-rest-api.php:190
 msgid "Permalink Manager custom permalink, redirects and permastructure data."
 msgstr ""
 
@@ -1199,7 +1406,7 @@ msgstr ""
 msgid "Permalink Manager is not configured."
 msgstr ""
 
-#: includes/views/permalink-manager-setup-wizard.php:606
+#: includes/views/permalink-manager-setup-wizard.php:614
 msgid "Permalink Manager Lite vs Pro"
 msgstr ""
 
@@ -1236,7 +1443,7 @@ msgid ""
 "include geolocation details in your custom post types' permalinks."
 msgstr ""
 
-#: includes/integrations/permalink-manager-rest-api.php:238
+#: includes/integrations/permalink-manager-rest-api.php:209
 msgid "Permastructure format applied to this element's post type / taxonomy."
 msgstr ""
 
@@ -1306,6 +1513,16 @@ msgid ""
 "features <a href=\"%s\" target=\"_blank\">on this page</a>."
 msgstr ""
 
+#: includes/integrations/permalink-manager-wp-cli.php:95
+msgid ""
+"Please select the content types to process with the --post_type and/or --"
+"taxonomy argument."
+msgstr ""
+
+#: includes/core/permalink-manager-bulk-functions.php:346
+msgid "Please select the post types and/or taxonomies to process."
+msgstr ""
+
 #: includes/core/permalink-manager-pro-functions.php:46
 msgid "Polish"
 msgstr ""
@@ -1314,7 +1531,12 @@ msgstr ""
 msgid "Portuguese"
 msgstr ""
 
-#: includes/views/permalink-manager-uri-editor-post.php:148
+#: includes/integrations/permalink-manager-abilities.php:84
+msgid ""
+"Post ID (e.g. \"123\") or term ID prefixed with \"tax-\" (e.g. \"tax-45\")."
+msgstr ""
+
+#: includes/views/permalink-manager-uri-editor-post.php:151
 msgid "Post status"
 msgstr ""
 
@@ -1322,8 +1544,16 @@ msgstr ""
 msgid "Post statuses"
 msgstr ""
 
+#: includes/integrations/permalink-manager-abilities.php:168
+msgid "Post statuses to process, or [\"all\"]. Default: [\"publish\"]."
+msgstr ""
+
 #: includes/views/permalink-manager-uri-editor-post.php:66
 msgid "Post title"
+msgstr ""
+
+#: includes/integrations/permalink-manager-abilities.php:113
+msgid "Post type or taxonomy name."
 msgstr ""
 
 #: includes/views/permalink-manager-setup-wizard.php:408
@@ -1337,6 +1567,10 @@ msgstr ""
 msgid "Post types"
 msgstr ""
 
+#: includes/integrations/permalink-manager-abilities.php:157
+msgid "Post types to process, or [\"all\"]."
+msgstr ""
+
 #: includes/views/permalink-manager-setup-wizard.php:548
 msgid "Posts, pages & custom post type permalinks"
 msgstr ""
@@ -1346,12 +1580,24 @@ msgstr ""
 msgid "Preview mode"
 msgstr ""
 
-#: includes/views/permalink-manager-setup-wizard.php:592
+#: includes/views/permalink-manager-setup-wizard.php:600
 msgid "Priority support from the developer"
 msgstr ""
 
-#: includes/views/permalink-manager-setup-wizard.php:616
+#: includes/views/permalink-manager-setup-wizard.php:624
 msgid "Pro"
+msgstr ""
+
+#: includes/integrations/permalink-manager-abilities.php:172
+msgid "Process only the selected IDs and/or ranges of IDs, e.g. \"1-100,250\"."
+msgstr ""
+
+#: includes/integrations/permalink-manager-wp-cli.php:131
+msgid "Processing posts"
+msgstr ""
+
+#: includes/integrations/permalink-manager-wp-cli.php:131
+msgid "Processing terms"
 msgstr ""
 
 #: includes/views/permalink-manager-settings.php:226
@@ -1390,8 +1636,19 @@ msgstr ""
 msgid "Regenerate native slugs"
 msgstr ""
 
+#: includes/integrations/permalink-manager-abilities.php:456
+msgid "Regenerate Permalinks"
+msgstr ""
+
 #: includes/views/permalink-manager-tools.php:44
 msgid "Regenerate/Reset"
+msgstr ""
+
+#: includes/integrations/permalink-manager-abilities.php:457
+msgid ""
+"Regenerates or resets the custom permalinks or native slugs of the selected "
+"post types and taxonomies in bulk (\"Tools -> Regenerate/reset\"). Only "
+"previews the changes unless \"dry_run\" is false."
 msgstr ""
 
 #: includes/views/permalink-manager-pro-addons.php:101
@@ -1441,8 +1698,21 @@ msgstr ""
 msgid "Remove trailing slashes"
 msgstr ""
 
+#: includes/integrations/permalink-manager-abilities.php:367
+msgid ""
+"Removes the custom permalinks of the selected posts or terms, so they use "
+"their original WordPress permalinks again."
+msgstr ""
+
 #: includes/views/permalink-manager-tools.php:168
 msgid "Replace with ..."
+msgstr ""
+
+#: includes/integrations/permalink-manager-abilities.php:466
+msgid ""
+"Replaces a string (or regular expression) in the custom permalinks or native "
+"slugs of the selected post types and taxonomies (\"Tools -> Find & replace\")"
+". Only previews the changes unless \"dry_run\" is false."
 msgstr ""
 
 #: includes/views/permalink-manager-setup-wizard.php:588
@@ -1451,6 +1721,28 @@ msgstr ""
 
 #: includes/views/permalink-manager-permastructures.php:160
 msgid "Restore default permastructure"
+msgstr ""
+
+#: includes/integrations/permalink-manager-abilities.php:393
+msgid "Return only the custom permalinks containing this string."
+msgstr ""
+
+#: includes/integrations/permalink-manager-abilities.php:388
+msgid ""
+"Returns a paginated list of all custom permalinks with the post/term title, "
+"content type and URL."
+msgstr ""
+
+#: includes/integrations/permalink-manager-abilities.php:319
+msgid ""
+"Returns the custom permalink, the default & original permalinks, the full "
+"URL and the redirects of a single post or term."
+msgstr ""
+
+#: includes/integrations/permalink-manager-abilities.php:427
+msgid ""
+"Returns the custom permalinks and redirects used by more than one post or "
+"term."
 msgstr ""
 
 #: includes/core/permalink-manager-pro-functions.php:48
@@ -1465,13 +1757,13 @@ msgstr ""
 msgid "Save"
 msgstr ""
 
-#: includes/views/permalink-manager-uri-editor-tax.php:152
-#: includes/views/permalink-manager-uri-editor-post.php:175
+#: includes/views/permalink-manager-uri-editor-tax.php:155
+#: includes/views/permalink-manager-uri-editor-post.php:178
 msgid "Save all the permalinks above"
 msgstr ""
 
-#: includes/views/permalink-manager-uri-editor-tax.php:149
-#: includes/views/permalink-manager-uri-editor-post.php:172
+#: includes/views/permalink-manager-uri-editor-tax.php:152
+#: includes/views/permalink-manager-uri-editor-post.php:175
 msgid "Save all the permalinks below"
 msgstr ""
 
@@ -1495,18 +1787,32 @@ msgstr ""
 msgid "Save settings"
 msgstr ""
 
+#: includes/integrations/permalink-manager-abilities.php:345
+msgid ""
+"Save the custom permalink even if it is already used by another element. By "
+"default, a numeric suffix (e.g. \"-2\") is appended to it."
+msgstr ""
+
+#: includes/integrations/permalink-manager-abilities.php:346
+msgid ""
+"Save the custom permalink even if the \"Permalink update\" setting of the "
+"element is \"Auto-update\" or \"Disable custom permalink\". The auto-update "
+"is then turned off for this element, so the change is not overwritten in the "
+"future."
+msgstr ""
+
 #: includes/views/permalink-manager-ui-elements.php:612
 msgid ""
 "Save your post to activate the permalink editor and make changes to the "
 "custom permalink."
 msgstr ""
 
-#: includes/core/permalink-manager-helper-functions.php:593
+#: includes/core/permalink-manager-helper-functions.php:608
 msgid "Scheduled"
 msgstr ""
 
-#: includes/views/permalink-manager-uri-editor-tax.php:172
-#: includes/views/permalink-manager-uri-editor-post.php:216
+#: includes/views/permalink-manager-uri-editor-tax.php:175
+#: includes/views/permalink-manager-uri-editor-post.php:219
 msgid "Search"
 msgstr ""
 
@@ -1514,7 +1820,7 @@ msgstr ""
 msgid "Select all"
 msgstr ""
 
-#: includes/integrations/permalink-manager-language-plugins.php:311
+#: includes/integrations/permalink-manager-language-plugins.php:343
 msgid "Select by language"
 msgstr ""
 
@@ -1528,7 +1834,7 @@ msgstr ""
 msgid "Select IDs"
 msgstr ""
 
-#: includes/integrations/permalink-manager-language-plugins.php:314
+#: includes/integrations/permalink-manager-language-plugins.php:346
 msgid "Select languages to filter by, or leave blank for all."
 msgstr ""
 
@@ -1553,6 +1859,10 @@ msgid ""
 "additional features to enable."
 msgstr ""
 
+#: includes/integrations/permalink-manager-abilities.php:334
+msgid "Set Permalink"
+msgstr ""
+
 #: includes/views/permalink-manager-setup-wizard.php:130
 msgid "Set up Permalink Manager"
 msgstr ""
@@ -1574,8 +1884,8 @@ msgstr ""
 msgid "Show more details"
 msgstr ""
 
-#: includes/views/permalink-manager-uri-editor-tax.php:100
-#: includes/views/permalink-manager-uri-editor-post.php:147
+#: includes/views/permalink-manager-uri-editor-tax.php:104
+#: includes/views/permalink-manager-uri-editor-post.php:150
 msgid "Slug"
 msgstr ""
 
@@ -1644,6 +1954,10 @@ msgstr ""
 msgid "Taxonomies"
 msgstr ""
 
+#: includes/integrations/permalink-manager-abilities.php:162
+msgid "Taxonomies to process, or [\"all\"]."
+msgstr ""
+
 #: includes/views/permalink-manager-pro-addons.php:234
 msgid "Technical support"
 msgstr ""
@@ -1652,8 +1966,8 @@ msgstr ""
 msgid "Term title"
 msgstr ""
 
-#: includes/views/permalink-manager-uri-editor-tax.php:119
-#: includes/views/permalink-manager-uri-editor-post.php:130
+#: includes/views/permalink-manager-uri-editor-tax.php:122
+#: includes/views/permalink-manager-uri-editor-post.php:131
 msgid ""
 "The above permalink will be automatically updated and is locked for editing."
 msgstr ""
@@ -1675,6 +1989,10 @@ msgstr ""
 
 #: includes/views/permalink-manager-ui-elements.php:667
 msgid "The custom permalink cannot be edited on frontpage."
+msgstr ""
+
+#: includes/core/permalink-manager-bulk-functions.php:174
+msgid "The custom permalink cannot be empty."
 msgstr ""
 
 #: includes/views/permalink-manager-debug.php:64
@@ -1699,6 +2017,12 @@ msgid ""
 "has the same title."
 msgstr ""
 
+#: includes/integrations/permalink-manager-abilities.php:343
+msgid ""
+"The new custom permalink, e.g. \"shop/blue-shirt\". A full URL is accepted, "
+"the home URL is removed."
+msgstr ""
+
 #: includes/views/permalink-manager-settings.php:54
 msgid ""
 "The Permalink Manager editor allows you to select a different mode and "
@@ -1712,7 +2036,7 @@ msgid ""
 "not match the detected item's language code. "
 msgstr ""
 
-#: includes/integrations/permalink-manager-rest-api.php:354
+#: includes/integrations/permalink-manager-rest-api.php:325
 msgid "The provided external redirect URL is invalid."
 msgstr ""
 
@@ -1720,11 +2044,25 @@ msgstr ""
 msgid "The redirect was removed successfully!"
 msgstr ""
 
+#: includes/integrations/permalink-manager-abilities.php:197
+msgid "The replacement string."
+msgstr ""
+
 #: includes/core/permalink-manager-actions.php:455
 msgid "The settings are saved!"
 msgstr ""
 
-#: includes/core/permalink-manager-pro-functions.php:395
+#: includes/core/permalink-manager-helper-functions.php:871
+msgid "The string to find cannot be empty."
+msgstr ""
+
+#: includes/integrations/permalink-manager-abilities.php:193
+msgid ""
+"The string to find. Use \"#...#\" delimiters for a regular expression, e.g. "
+"\"#^blog/#\" (the replacement cannot be empty then)."
+msgstr ""
+
+#: includes/core/permalink-manager-pro-functions.php:412
 msgid ""
 "The URIs are case-insensitive, e.g. <strong>BLACKFRIDAY</strong> and <strong>"
 "blackfriday</strong> are equivalent."
@@ -1765,6 +2103,12 @@ msgstr ""
 msgid ""
 "This prevents redirect loops when both plugins manage redirects on the same "
 "URL."
+msgstr ""
+
+#: includes/integrations/permalink-manager-wp-cli.php:118
+msgid ""
+"This will overwrite the custom permalinks of all matching items. Do you want "
+"to continue?"
 msgstr ""
 
 #: includes/views/permalink-manager-ui-elements.php:477
@@ -1852,7 +2196,7 @@ msgstr ""
 msgid "Ultimate Member support"
 msgstr ""
 
-#: includes/views/permalink-manager-setup-wizard.php:643
+#: includes/views/permalink-manager-setup-wizard.php:651
 msgid "Unlock All Features With Permalink Manager Pro"
 msgstr ""
 
@@ -1865,7 +2209,7 @@ msgid "Upgrade to PRO"
 msgstr ""
 
 #: includes/views/permalink-manager-setup-wizard.php:457
-#: includes/views/permalink-manager-setup-wizard.php:650
+#: includes/views/permalink-manager-setup-wizard.php:658
 #: includes/core/permalink-manager-admin-functions.php:203
 msgid "Upgrade to Pro"
 msgstr ""
@@ -1885,18 +2229,18 @@ msgstr ""
 msgid "URI Editor"
 msgstr ""
 
-#: includes/views/permalink-manager-uri-editor-post.php:127
+#: includes/views/permalink-manager-uri-editor-post.php:128
 msgid ""
 "URI Editor disabled due to \"Exclude drafts & pending posts\" setting and "
 "the post status."
 msgstr ""
 
-#: includes/views/permalink-manager-uri-editor-tax.php:122
-#: includes/views/permalink-manager-uri-editor-post.php:133
+#: includes/views/permalink-manager-uri-editor-tax.php:125
+#: includes/views/permalink-manager-uri-editor-post.php:134
 msgid "URI Editor disabled due to \"Permalink update\" setting."
 msgstr ""
 
-#: includes/views/permalink-manager-uri-editor-post.php:124
+#: includes/views/permalink-manager-uri-editor-post.php:125
 msgid ""
 "URI Editor is disabled because a custom permalink cannot be set for a front "
 "page."
@@ -1939,8 +2283,9 @@ msgid ""
 "time-sensitive content where you can use date-based tags."
 msgstr ""
 
-#: includes/views/permalink-manager-uri-editor-tax.php:106
-#: includes/views/permalink-manager-uri-editor-post.php:154
+#: includes/views/permalink-manager-uri-editor-tax.php:110
+#: includes/views/permalink-manager-uri-editor-post.php:157
+#: includes/views/permalink-manager-uri-editor-post.php:157
 msgid "View"
 msgstr ""
 
@@ -1962,6 +2307,10 @@ msgstr ""
 msgid "WP All Import/Export support"
 msgstr ""
 
+#: includes/views/permalink-manager-setup-wizard.php:592
+msgid "WP-CLI support"
+msgstr ""
+
 #: includes/views/permalink-manager-settings.php:198
 msgid "WPML compatibility functions"
 msgstr ""
@@ -1975,7 +2324,7 @@ msgstr ""
 msgid "Yes, use native settings"
 msgstr ""
 
-#: includes/views/permalink-manager-setup-wizard.php:608
+#: includes/views/permalink-manager-setup-wizard.php:616
 msgid ""
 "You are currently using the Lite version. The Pro version adds advanced "
 "controls for custom taxonomies, extra redirects, and WooCommerce URLs."
@@ -1985,12 +2334,12 @@ msgstr ""
 msgid "You are not allowed to access this page."
 msgstr ""
 
-#: includes/integrations/permalink-manager-rest-api.php:331
+#: includes/integrations/permalink-manager-rest-api.php:302
 msgid "You are not allowed to edit Permalink Manager data for this element."
 msgstr ""
 
 #: includes/core/permalink-manager-actions.php:587
-#: includes/core/permalink-manager-actions.php:739
+#: includes/core/permalink-manager-actions.php:728
 msgid "You are not allowed to perform this action."
 msgstr ""
 

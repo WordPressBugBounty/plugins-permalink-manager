@@ -4,7 +4,7 @@
  * Plugin Name:       Permalink Manager Lite
  * Plugin URI:        https://permalinkmanager.pro?utm_source=plugin
  * Description:       Advanced plugin that allows to set up custom permalinks (bulk editors included), slugs and permastructures (WooCommerce compatible).
- * Version:           2.6.3
+ * Version:           2.7.0
  * Author:            Maciej Bis
  * Author URI:        http://maciejbis.net/
  * License:           GPL-2.0+
@@ -12,7 +12,7 @@
  * Text Domain:       permalink-manager
  * Domain Path:       /languages
  * WC requires at least: 3.0.0
- * WC tested up to:      11.3.1
+ * WC tested up to:      11.4.1
  */
 
 // If this file is called directly or plugin is already defined, abort
@@ -25,7 +25,7 @@ if ( ! class_exists( 'Permalink_Manager_Class' ) ) {
 	// Define the directories used to load plugin files.
 	define( 'PERMALINK_MANAGER_PLUGIN_NAME', 'Permalink Manager' );
 	define( 'PERMALINK_MANAGER_PLUGIN_SLUG', 'permalink-manager' );
-	define( 'PERMALINK_MANAGER_VERSION', '2.6.3' );
+	define( 'PERMALINK_MANAGER_VERSION', '2.7.0' );
 	define( 'PERMALINK_MANAGER_FILE', __FILE__ );
 	define( 'PERMALINK_MANAGER_DIR', untrailingslashit( dirname( __FILE__ ) ) );
 	define( 'PERMALINK_MANAGER_BASENAME', plugin_basename( __FILE__ ) );
@@ -62,6 +62,7 @@ if ( ! class_exists( 'Permalink_Manager_Class' ) ) {
 					'uri-functions'             => 'Permalink_Manager_URI_Functions',
 					'uri-functions-post'        => 'Permalink_Manager_URI_Functions_Post',
 					'uri-functions-tax'         => 'Permalink_Manager_URI_Functions_Tax',
+					'bulk-functions'            => 'Permalink_Manager_Bulk_Functions',
 					'admin-functions'           => 'Permalink_Manager_Admin_Functions',
 					'actions'                   => 'Permalink_Manager_Actions',
 					'core-functions'            => 'Permalink_Manager_Core_Functions',
@@ -76,7 +77,9 @@ if ( ! class_exists( 'Permalink_Manager_Class' ) ) {
 					'seo-plugins'      => 'Permalink_Manager_SEO_Plugins',
 					'language-plugins' => 'Permalink_Manager_Language_Plugins',
 					'gutenberg'        => 'Permalink_Manager_Gutenberg',
-					'rest-api'         => 'Permalink_Manager_REST_API'
+					'rest-api'         => 'Permalink_Manager_REST_API',
+					'wp-cli'           => 'Permalink_Manager_WP_CLI',
+					'abilities'        => 'Permalink_Manager_Abilities'
 				),
 				'views'        => array(
 					'ui-elements'     => 'Permalink_Manager_UI_Elements',

@@ -49,35 +49,6 @@ class Permalink_Manager_REST_API {
 	}
 
 	/**
-	 * Capability check for reading/writing the field of a single element.
-	 *
-	 * @param int $object_id Post or term ID.
-	 * @param bool $is_term
-	 *
-	 * @return bool
-	 */
-	public static function current_user_can_manage( $object_id, $is_term = false ) {
-		// Respect the plugin-wide "who can edit URIs" capability setting.
-		if ( class_exists( 'Permalink_Manager_Admin_Functions' ) && ! Permalink_Manager_Admin_Functions::current_user_can_edit_uris() ) {
-			return false;
-		}
-
-		if ( $is_term ) {
-			$term = get_term( $object_id );
-			if ( empty( $term ) || is_wp_error( $term ) ) {
-				return false;
-			}
-
-			$tax = get_taxonomy( $term->taxonomy );
-			$cap = ( ! empty( $tax->cap->edit_terms ) ) ? $tax->cap->edit_terms : 'manage_categories';
-
-			return current_user_can( $cap, $object_id );
-		}
-
-		return current_user_can( 'edit_post', $object_id );
-	}
-
-	/**
 	 * Normalize the REST object (post array or term array) into the identifiers used across Permalink Manager.
 	 *
 	 * @param array $object Prepared REST response array for a post or term.
@@ -272,7 +243,7 @@ class Permalink_Manager_REST_API {
 		}
 
 		// Access gate: in Lite, external queries are blocked; capability always required.
-		if ( ! self::access_permitted() || ! self::current_user_can_manage( $element['object_id'], $element['is_term'] ) ) {
+		if ( ! self::access_permitted() || ! Permalink_Manager_Admin_Functions::current_user_can_edit_uris( $element['object_id'], $element['is_term'] ) ) {
 			return null;
 		}
 
@@ -327,7 +298,7 @@ class Permalink_Manager_REST_API {
 			return new WP_Error( 'permalink_manager_rest_forbidden', __( 'External REST access to Permalink Manager fields is available only in the Pro version.', 'permalink-manager' ), array( 'status' => 403 ) );
 		}
 
-		if ( ! self::current_user_can_manage( $element['object_id'], $element['is_term'] ) ) {
+		if ( ! Permalink_Manager_Admin_Functions::current_user_can_edit_uris( $element['object_id'], $element['is_term'] ) ) {
 			return new WP_Error( 'permalink_manager_rest_cannot_edit', __( 'You are not allowed to edit Permalink Manager data for this element.', 'permalink-manager' ), array( 'status' => rest_authorization_required_code() ) );
 		}
 

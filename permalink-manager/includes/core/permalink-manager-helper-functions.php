@@ -501,6 +501,21 @@ class Permalink_Manager_Helper_Functions {
 	}
 
 	/**
+	 * Check if the post or term is excluded from Permalink Manager (disabled content type or excluded ID)
+	 *
+	 * @param WP_Post|WP_Term $object
+	 *
+	 * @return bool
+	 */
+	public static function is_element_excluded( $object ) {
+		if ( ! empty( $object->term_id ) ) {
+			return self::is_term_excluded( $object );
+		} else {
+			return self::is_post_excluded( $object );
+		}
+	}
+
+	/**
 	 * Get all post types supported by Permalink Manager
 	 *
 	 * @param string $format
@@ -826,16 +841,12 @@ class Permalink_Manager_Helper_Functions {
 	 */
 	public static function replace_uri_slug( $old_string, $new_string, $old_slug, $old_uri, $mode ) {
 		if ( preg_match( "/^\#.+\#$/i", $old_string ) ) {
-			$old_string = trim( $old_string, '#' );
-
-			$allowed_in_chars  = '/[\w\d\s\.\*\+\-\?\!\/\|\(\)\{\}\[\]^$]/';
-			$allowed_out_chars = '/^[a-zA-Z0-9\.\/\$\-\_]+$/';
-
-			if ( ! preg_match( $allowed_in_chars, $old_string ) || ! preg_match( $allowed_out_chars, $new_string ) ) {
+			if ( is_wp_error( self::validate_replace_uri_slug( $old_string, $new_string ) ) ) {
 				die( 'Invalid characters in REGEX formula.' );
 			}
 
-			$pattern = "#{$old_string}#";
+			$old_string = trim( $old_string, '#' );
+			$pattern    = "#{$old_string}#";
 
 			$new_slug = ( $mode == 'slugs' ) ? preg_replace( $pattern, $new_string, $old_slug ) : $old_slug;
 			$new_uri  = ( $mode != 'slugs' ) ? preg_replace( $pattern, $new_string, $old_uri ) : $old_uri;
@@ -845,6 +856,58 @@ class Permalink_Manager_Helper_Functions {
 		}
 
 		return array( $new_slug, $new_uri );
+	}
+
+	/**
+	 * Validate the strings used by replace_uri_slug() ("#...#" REGEX formula allows only specific characters & the replacement cannot be empty)
+	 *
+	 * @param string $old_string
+	 * @param string $new_string
+	 *
+	 * @return true|WP_Error
+	 */
+	public static function validate_replace_uri_slug( $old_string, $new_string ) {
+		if ( $old_string === '' ) {
+			return new WP_Error( 'permalink_manager_empty_search', __( 'The string to find cannot be empty.', 'permalink-manager' ), array( 'status' => 400 ) );
+		}
+
+		if ( preg_match( "/^\#.+\#$/i", $old_string ) ) {
+			$allowed_in_chars  = '/[\w\d\s\.\*\+\-\?\!\/\|\(\)\{\}\[\]^$]/';
+			$allowed_out_chars = '/^[a-zA-Z0-9\.\/\$\-\_]+$/';
+
+			if ( ! preg_match( $allowed_in_chars, trim( $old_string, '#' ) ) || ! preg_match( $allowed_out_chars, $new_string ) ) {
+				return new WP_Error( 'permalink_manager_invalid_regex', __( 'Invalid characters in REGEX formula.', 'permalink-manager' ), array( 'status' => 400 ) );
+			}
+		}
+
+		return true;
+	}
+
+	/**
+	 * Remove the home URL from the string provided by the user (the same way as the "Bulk tools" do)
+	 *
+	 * @param string $string
+	 *
+	 * @return string
+	 */
+	public static function remove_home_url( $string ) {
+		$home_url = Permalink_Manager_Permastructure_Functions::get_permalink_base() . '/';
+
+		return str_replace( $home_url, '', trim( (string) $string ) );
+	}
+
+	/**
+	 * Remove the home URL & slashes from the URI provided by the user and (optionally) sanitize it the same way as the URI Editor does
+	 *
+	 * @param string $uri
+	 * @param bool $sanitize
+	 *
+	 * @return string
+	 */
+	public static function prepare_uri( $uri, $sanitize = true ) {
+		$uri = trim( self::remove_home_url( $uri ), '/' );
+
+		return ( $sanitize ) ? self::clear_single_uri( $uri ) : $uri;
 	}
 
 	/**
@@ -923,27 +986,22 @@ class Permalink_Manager_Helper_Functions {
 	/**
 	 * Ensures that a permalink is unique by appending a numeric suffix if needed
 	 *
+	 * Used by the "permalink_manager_pre_update_{post|term}_uri" & "permalink_manager_filter_default_{post|term}_uri" filters (if "Force unique permalinks" setting is enabled) and by Permalink_Manager_Bulk_Functions::save_element_uri().
+	 *
 	 * @param string $new_uri
-	 * @param string|int $element_id
-	 * @param string|WP_Post|WP_Term $element
+	 * @param string $slug The native slug of the post or term (not used, the filters pass it as the second argument)
+	 * @param WP_Post|WP_Term $object
 	 *
 	 * @return string A unique custom permalink string.
 	 */
-	function force_unique_uri( $new_uri, $element_id, $element = '' ) {
-		// Determine the ID based on the object type
-		if ( is_a( $element, 'WP_Term' ) && strpos( current_action(), "_term_" ) !== false ) {
-			$element_id = $element->term_id;
-			$is_tax     = true;
-		} elseif ( is_a( $element, 'WP_Post' ) ) {
-			$element_id = $element->ID;
-		}
-
-		if ( empty( $element_id ) || ! is_numeric( $element_id ) ) {
+	public static function force_unique_uri( $new_uri, $slug, $object = null ) {
+		// Only the saved posts & terms are supported
+		if ( $object instanceof WP_Term && ! empty( $object->term_id ) ) {
+			$element_id = "tax-{$object->term_id}";
+		} else if ( $object instanceof WP_Post && ! empty( $object->ID ) ) {
+			$element_id = $object->ID;
+		} else {
 			return $new_uri;
-		}
-
-		if ( ! empty( $is_tax ) ) {
-			$element_id = "tax-{$element_id}";
 		}
 
 		// Prepare base + extension

@@ -118,8 +118,7 @@ class Permalink_Manager_URI_Editor_Post extends WP_List_Table {
 		switch ( $column_name ) {
 			case 'item_uri':
 				// Get auto-update settings
-				$auto_update_val = get_post_meta( $item_id, "auto_update_uri", true );
-				$auto_update_uri = ( ! empty( $auto_update_val ) ) ? $auto_update_val : $permalink_manager_options["general"]["auto_update_uris"];
+				$auto_update_uri = Permalink_Manager_URI_Functions::get_auto_update( $item_id );
 
 				if ( $is_front_page ) {
 					$field_args_base['disabled']       = true;

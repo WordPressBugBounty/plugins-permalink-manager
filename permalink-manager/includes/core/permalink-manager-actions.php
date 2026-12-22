@@ -182,7 +182,7 @@ class Permalink_Manager_Actions {
 	 * @return array
 	 */
 	public static function clear_single_element_uris_and_redirects( $element_id, $count_removed = false ) {
-		global $wpdb, $permalink_manager_redirects, $permalink_manager_options;
+		global $wpdb, $permalink_manager_redirects;
 
 		// Count removed URIs & redirects
 		$removed_uris      = 0;
@@ -195,7 +195,7 @@ class Permalink_Manager_Actions {
 		$advanced_mode = Permalink_Manager_Helper_Functions::is_advanced_mode_on();
 
 		// If "Disable URI Editor to disallow Permalink changes" is set globally, the pages that follow the global settings should also be removed
-		if ( $advanced_mode && ! empty( $permalink_manager_options["general"]["auto_update_uris"] ) && $permalink_manager_options["general"]["auto_update_uris"] == 2 ) {
+		if ( $advanced_mode && Permalink_Manager_URI_Functions::get_global_auto_update() === 2 ) {
 			$strict_mode = true;
 		} else {
 			$strict_mode = false;
@@ -500,7 +500,7 @@ class Permalink_Manager_Actions {
 	function update_all_permalinks() {
 		// Check if posts or terms should be updated
 		if ( ! empty( $_POST['content_type'] ) && $_POST['content_type'] == 'taxonomies' ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- The nonce is already validated in enclosing function
-			return Permalink_Manager_URI_Functions_Tax::update_all_permalinks();
+			return ( class_exists( 'Permalink_Manager_URI_Functions_Tax' ) ) ? Permalink_Manager_URI_Functions_Tax::update_all_permalinks() : false;
 		} else {
 			return Permalink_Manager_URI_Functions_Post::update_all_permalinks();
 		}
@@ -561,7 +561,7 @@ class Permalink_Manager_Actions {
 	 * Trigger bulk tools ("Regenerate & reset", "Find & replace") via AJAX
 	 */
 	function ajax_bulk_tools() {
-		global $sitepress, $wpdb;
+		global $wpdb;
 
 		// Define variables
 		$return = array( 'alert' => Permalink_Manager_UI_Elements::get_alert_message( __( '<strong>No items</strong> were processed!', 'permalink-manager' ), 'error updated_slugs' ) );
@@ -616,15 +616,11 @@ class Permalink_Manager_Actions {
 
 		if ( ! empty( $operation ) && empty( $error ) ) {
 			// Hotfix for WPML (start)
-			if ( $sitepress ) {
-				remove_filter( 'get_terms_args', array( $sitepress, 'get_terms_args_filter' ), 10 );
-				remove_filter( 'get_term', array( $sitepress, 'get_term_adjust_id' ), 1 );
-				remove_filter( 'terms_clauses', array( $sitepress, 'terms_clauses' ), 10 );
-				remove_filter( 'get_pages', array( $sitepress, 'get_pages_adjust_ids' ), 1 );
-			}
+			Permalink_Manager_Language_Plugins::toggle_wpml_filters( false );
 
 			// Get the mode
 			$mode         = ( isset( $_POST['mode'] ) ) ? sanitize_key( $_POST['mode'] ) : 'custom_uris';
+			$mode         = ( $mode === 'native' ) ? 'restore_native_uris' : $mode; // Backward compatibility: "native" mode was renamed in version 2.7.0
 			$preview_mode = ( ! empty( $_POST['preview_mode'] ) ) ? true : false;
 
 			// Get items (try to get them from transient)
@@ -636,7 +632,7 @@ class Permalink_Manager_Actions {
 
 			if ( empty( $items ) && ! empty ( $chunk_size ) ) {
 				if ( $content_type == 'taxonomies' ) {
-					$items = Permalink_Manager_URI_Functions_Tax::get_items();
+					$items = ( class_exists( 'Permalink_Manager_URI_Functions_Tax' ) ) ? Permalink_Manager_URI_Functions_Tax::get_items() : array();
 				} else {
 					$items = Permalink_Manager_URI_Functions_Post::get_items();
 				}
@@ -662,11 +658,9 @@ class Permalink_Manager_Actions {
 			// Get homepage URL and ensure that it ends with slash
 			$home_url = Permalink_Manager_Permastructure_Functions::get_permalink_base() . "/";
 
-			// Process the variables from $_POST object
-			// phpcs:disable WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- The escaped slashes can be a part of REGEX formula
-			$old_string = ( ! empty( $_POST['old_string'] ) ) ? str_replace( $home_url, '', esc_sql( sanitize_text_field( $_POST['old_string'] ) ) ) : '';
-			$new_string = ( ! empty( $_POST['new_string'] ) ) ? str_replace( $home_url, '', esc_sql( sanitize_text_field( $_POST['new_string'] ) ) ) : '';
-			// phpcs:enable WordPress.Security.ValidatedSanitizedInput.MissingUnslash
+			// Process the variables from $_POST object (the strings are not used in SQL queries, so the backslashes in REGEX formula are kept as they are)
+			$old_string = ( ! empty( $_POST['old_string'] ) ) ? str_replace( $home_url, '', sanitize_text_field( wp_unslash( $_POST['old_string'] ) ) ) : '';
+			$new_string = ( ! empty( $_POST['new_string'] ) ) ? str_replace( $home_url, '', sanitize_text_field( wp_unslash( $_POST['new_string'] ) ) ) : '';
 
 			// Process only one subarray
 			if ( ! empty( $items[ $iteration - 1 ] ) ) {
@@ -676,7 +670,7 @@ class Permalink_Manager_Actions {
 				$total_iterations = count( $items );
 
 				if ( $content_type == 'taxonomies' ) {
-					$output = Permalink_Manager_URI_Functions_Tax::bulk_process_items( $chunk, $mode, $operation, $old_string, $new_string, $preview_mode );
+					$output = ( class_exists( 'Permalink_Manager_URI_Functions_Tax' ) ) ? Permalink_Manager_URI_Functions_Tax::bulk_process_items( $chunk, $mode, $operation, $old_string, $new_string, $preview_mode ) : array();
 				} else {
 					$output = Permalink_Manager_URI_Functions_Post::bulk_process_items( $chunk, $mode, $operation, $old_string, $new_string, $preview_mode );
 				}
@@ -704,12 +698,7 @@ class Permalink_Manager_Actions {
 			}
 
 			// Hotfix for WPML (end)
-			if ( $sitepress ) {
-				add_filter( 'terms_clauses', array( $sitepress, 'terms_clauses' ), 10, 4 );
-				add_filter( 'get_term', array( $sitepress, 'get_term_adjust_id' ), 1, 1 );
-				add_filter( 'get_terms_args', array( $sitepress, 'get_terms_args_filter' ), 10, 2 );
-				add_filter( 'get_pages', array( $sitepress, 'get_pages_adjust_ids' ), 1, 2 );
-			}
+			Permalink_Manager_Language_Plugins::toggle_wpml_filters( true );
 		}
 
 		wp_send_json( $return );

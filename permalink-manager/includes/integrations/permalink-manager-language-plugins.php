@@ -130,6 +130,31 @@ class Permalink_Manager_Language_Plugins {
 	}
 
 	/**
+	 * Disable/enable the WPML filters that adjust the term & page IDs, so all items are processed by the bulk tools
+	 *
+	 * @param bool $enable
+	 */
+	public static function toggle_wpml_filters( $enable ) {
+		global $sitepress;
+
+		if ( empty( $sitepress ) ) {
+			return;
+		}
+
+		if ( $enable ) {
+			add_filter( 'terms_clauses', array( $sitepress, 'terms_clauses' ), 10, 4 );
+			add_filter( 'get_term', array( $sitepress, 'get_term_adjust_id' ), 1, 1 );
+			add_filter( 'get_terms_args', array( $sitepress, 'get_terms_args_filter' ), 10, 2 );
+			add_filter( 'get_pages', array( $sitepress, 'get_pages_adjust_ids' ), 1, 2 );
+		} else {
+			remove_filter( 'get_terms_args', array( $sitepress, 'get_terms_args_filter' ), 10 );
+			remove_filter( 'get_term', array( $sitepress, 'get_term_adjust_id' ), 1 );
+			remove_filter( 'terms_clauses', array( $sitepress, 'terms_clauses' ), 10 );
+			remove_filter( 'get_pages', array( $sitepress, 'get_pages_adjust_ids' ), 1 );
+		}
+	}
+
+	/**
 	 * Return the language code string for specific post or term
 	 *
 	 * @param string|int|WP_Post|WP_Term $element
@@ -1128,8 +1153,7 @@ class Permalink_Manager_Language_Plugins {
 			$new_uri = $default_uri;
 		} // C. Auto-update custom permalink
 		else if ( ! empty( $job->original_doc_id ) ) {
-			$auto_update_uri = get_post_meta( $job->original_doc_id, 'auto_update_uri', true );
-			$auto_update_uri = ( ! empty( $auto_update_uri ) ) ? $auto_update_uri : $permalink_manager_options['general']['auto_update_uris'];
+			$auto_update_uri = Permalink_Manager_URI_Functions::get_auto_update( $job->original_doc_id );
 
 			if ( $auto_update_uri == 1 ) {
 				$new_uri = $default_uri;

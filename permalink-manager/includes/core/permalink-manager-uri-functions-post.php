@@ -432,27 +432,34 @@ class Permalink_Manager_URI_Functions_Post {
 	/**
 	 * Get array with all post items based on the user-selected settings in the "Bulk tools" form
 	 *
+	 * @param array|null $args Optional filters ('post_types', 'post_statuses', 'ids'). If not provided, the values submitted via the "Bulk tools" form are used (e.g. WP-CLI).
+	 *
 	 * @return array|false
 	 */
-	public static function get_items() {
-		global $wpdb, $permalink_manager_options;
+	public static function get_items( $args = null ) {
+		global $wpdb;
+
+		// Use the "Bulk tools" form values if no filters were provided
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- Nonce is verified in Permalink_Manager_Actions before this method is invoked.
+		if ( ! is_array( $args ) ) {
+			$args = $_POST; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Each value is sanitized below
+		}
 
 		// Check if post types & statuses are not empty
-		// phpcs:disable WordPress.Security.NonceVerification.Missing -- Nonce is verified in Permalink_Manager_Actions before this method is invoked.
-		if ( empty( $_POST['post_types'] ) || empty( $_POST['post_statuses'] ) ) {
+		if ( empty( $args['post_types'] ) || empty( $args['post_statuses'] ) ) {
 			return false;
 		}
 
-		$post_types_array    = array_map( 'sanitize_key', $_POST['post_types'] );
-		$post_statuses_array = array_map( 'sanitize_key', $_POST['post_statuses'] );
+		$post_types_array    = array_map( 'sanitize_key', (array) $args['post_types'] );
+		$post_statuses_array = array_map( 'sanitize_key', (array) $args['post_statuses'] );
 		$post_types_in       = Permalink_Manager_Helper_Functions::prepare_array_for_sql_in( $post_types_array, false );
 		$post_statuses_in    = Permalink_Manager_Helper_Functions::prepare_array_for_sql_in( $post_statuses_array, false );
 
 		// Filter the posts by IDs
 		$where = '';
-		if ( ! empty( $_POST['ids'] ) ) {
+		if ( ! empty( $args['ids'] ) ) {
 			// Remove whitespaces and prepare array with IDs and/or ranges
-			$ids = esc_sql( preg_replace( '/\s*/m', '', sanitize_text_field( wp_unslash( $_POST['ids'] ) ) ) );
+			$ids = esc_sql( preg_replace( '/\s*/m', '', sanitize_text_field( wp_unslash( $args['ids'] ) ) ) );
 			preg_match_all( "/([\d]+(?:-?[\d]+)?)/x", $ids, $groups );
 
 			// Prepare the extra ID filters
@@ -483,7 +490,7 @@ class Permalink_Manager_URI_Functions_Post {
 
 		// Check the auto-update mode
 		// A. Allow only user-approved posts
-		if ( ! empty( $permalink_manager_options["general"]["auto_update_uris"] ) && $permalink_manager_options["general"]["auto_update_uris"] == 2 ) {
+		if ( Permalink_Manager_URI_Functions::get_global_auto_update() === 2 ) {
 			$where .= " AND pm.meta_value IN (1, -1) ";
 		} // B. Allow all posts not disabled by the user
 		else {
@@ -536,7 +543,7 @@ class Permalink_Manager_URI_Functions_Post {
 					if ( $mode == 'slugs' ) {
 						$new_uri       = $old_uri;
 						$new_post_name = Permalink_Manager_Helper_Functions::sanitize_title( $row['post_title'] );
-					} else if ( $mode == 'native' ) {
+					} else if ( $mode == 'restore_native_uris' ) {
 						$new_uri       = $native_uri;
 						$new_post_name = $old_post_name;
 					} else {
@@ -545,6 +552,11 @@ class Permalink_Manager_URI_Functions_Post {
 					}
 				} else {
 					list( $new_post_name, $new_uri ) = Permalink_Manager_Helper_Functions::replace_uri_slug( $old_string, $new_string, $old_post_name, $old_uri, $mode );
+
+					// Skip the items that do not contain the searched string (otherwise the original URI would be saved as a custom permalink)
+					if ( $new_uri === $old_uri && $new_post_name === $old_post_name ) {
+						continue;
+					}
 				}
 
 				// Check if native slug should be changed
@@ -552,7 +564,7 @@ class Permalink_Manager_URI_Functions_Post {
 					$new_post_name = self::update_slug_by_id( $new_post_name, $row['ID'], $preview_mode );
 				}
 
-				$new_uri = apply_filters( 'permalink_manager_pre_update_post_uri', $new_uri, $row['ID'], $old_uri, $native_uri, $default_uri );
+				$new_uri = apply_filters( 'permalink_manager_pre_update_post_uri', $new_uri, $new_post_name, get_post( $row['ID'] ), $old_uri, $native_uri, $default_uri );
 
 				if ( ! ( empty( $new_uri ) ) && ( $old_custom_uri !== $new_uri ) || ( $old_post_name !== $new_post_name ) ) {
 					if ( ! $preview_mode && ( $old_custom_uri !== $new_uri ) ) {
@@ -738,8 +750,7 @@ class Permalink_Manager_URI_Functions_Post {
 				$disabled = 1;
 			} // B. Get auto-update settings
 			else {
-				$auto_update_val = get_post_meta( $post_id, 'auto_update_uri', true );
-				$disabled        = ( ! empty( $auto_update_val ) ) ? $auto_update_val : $permalink_manager_options['general']['auto_update_uris'];
+				$disabled = Permalink_Manager_URI_Functions::get_auto_update( $post_id );
 			}
 
 			$uri = ( ! empty( $permalink_manager_uris[ $post_id ] ) ) ? rawurldecode( $permalink_manager_uris[ $post_id ] ) : self::get_post_uri( $post_id, true, $is_draft );
@@ -758,8 +769,6 @@ class Permalink_Manager_URI_Functions_Post {
 	 * @return bool|string
 	 */
 	static function save_uri( $post, $new_uri = '', $is_new_post = false, $auto_update_mode = false, $db_save = true ) {
-		global $permalink_manager_options;
-
 		// Do not do anything if post is auto-saved
 		if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
 			return false;
@@ -780,16 +789,12 @@ class Permalink_Manager_URI_Functions_Post {
 		}
 
 		// Manage 'Auto-update URI' settings
-		if ( ! empty( $auto_update_mode ) ) {
-			$auto_update_uri = $auto_update_mode;
-			update_post_meta( $post_object->ID, 'auto_update_uri', $auto_update_mode );
-		} elseif ( $auto_update_mode === 0 ) {
-			$auto_update_uri = $permalink_manager_options['general']['auto_update_uris'];
-			delete_post_meta( $post_object->ID, 'auto_update_uri' );
-		} else {
-			$auto_update_uri = get_post_meta( $post_object->ID, 'auto_update_uri', true );
-			$auto_update_uri = ( ! empty( $auto_update_uri ) ) ? $auto_update_uri : $permalink_manager_options['general']['auto_update_uris'];
+		if ( ! empty( $auto_update_mode ) || $auto_update_mode === 0 ) {
+			Permalink_Manager_URI_Functions::set_auto_update( $post_object, $auto_update_mode );
 		}
+
+		// The saved mode is used directly, otherwise the element's mode is read (the global mode is used for "0")
+		$auto_update_uri = ( ! empty( $auto_update_mode ) ) ? $auto_update_mode : Permalink_Manager_URI_Functions::get_auto_update( $post_object );
 
 		$default_uri = self::get_default_post_uri( $post_object );
 		$native_uri  = self::get_default_post_uri( $post_object, true );
@@ -803,7 +808,7 @@ class Permalink_Manager_URI_Functions_Post {
 			$allow_save = apply_filters( 'permalink_manager_allow_update_post_uri', true, $post_object );
 		}
 
-		$new_uri = apply_filters( 'permalink_manager_pre_update_post_uri', $new_uri, $post_object->ID, $old_uri, $native_uri, $default_uri );
+		$new_uri = apply_filters( 'permalink_manager_pre_update_post_uri', $new_uri, $post_object->post_name, $post_object, $old_uri, $native_uri, $default_uri );
 
 		// The update URI process is stopped by the hook above or disabled in "Auto-update" settings
 		if ( ! $allow_save || ( ! empty( $auto_update_uri ) && $auto_update_uri == 2 ) ) {
