@@ -101,7 +101,11 @@ class Permalink_Manager_Actions {
 	public static function extra_actions() {
 		global $permalink_manager_before_sections_html;
 
-		if ( current_user_can( 'manage_options' ) && ! empty( $_GET['permalink-manager-nonce'] ) ) {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+
+		if ( ! empty( $_GET['permalink-manager-nonce'] ) ) {
 			// Check if the nonce field is correct
 			$nonce = sanitize_key( $_GET['permalink-manager-nonce'] );
 
@@ -408,6 +412,11 @@ class Permalink_Manager_Actions {
 
 		$screen_options = ( isset( $_POST['screen-options'] ) ) ? map_deep( wp_unslash( $_POST['screen-options'] ), 'sanitize_text_field' ) : array();
 
+		// "Screen Options" must always be an array
+		if ( ! is_array( $screen_options ) ) {
+			$screen_options = array();
+		}
+
 		if ( ! empty( $screen_options ) ) {
 			self::save_settings( 'screen-options', $screen_options );
 		}
@@ -433,7 +442,9 @@ class Permalink_Manager_Actions {
 			$post_fields = $_POST; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- The nonce is already validated in enclosing function
 
 			foreach ( $post_fields as $option_name => $option_value ) {
-				$new_options[ $option_name ] = $option_value;
+				if ( is_array( $option_value ) ) {
+					$new_options[ $option_name ] = $option_value;
+				}
 			}
 		}
 

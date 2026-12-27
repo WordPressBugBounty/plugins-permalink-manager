@@ -132,7 +132,7 @@ class Permalink_Manager_URI_Editor {
 	public static function prepare_sql_query( $sql_parts, $current_page, $is_taxonomy = false ) {
 		global $permalink_manager_options, $wpdb;
 
-		$per_page = is_numeric( $permalink_manager_options['screen-options']['per_page'] ) ? $permalink_manager_options['screen-options']['per_page'] : 10;
+		$per_page = isset( $permalink_manager_options['screen-options']['per_page'] ) && is_numeric( $permalink_manager_options['screen-options']['per_page'] ) ? $permalink_manager_options['screen-options']['per_page'] : 10;
 		$offset   = (int) ( ( $current_page - 1 ) * $per_page );
 
 		// Prepare the count SQL query

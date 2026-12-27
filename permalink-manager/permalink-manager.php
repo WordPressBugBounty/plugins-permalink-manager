@@ -4,7 +4,7 @@
  * Plugin Name:       Permalink Manager Lite
  * Plugin URI:        https://permalinkmanager.pro?utm_source=plugin
  * Description:       Advanced plugin that allows to set up custom permalinks (bulk editors included), slugs and permastructures (WooCommerce compatible).
- * Version:           2.7.0
+ * Version:           2.7.1
  * Author:            Maciej Bis
  * Author URI:        http://maciejbis.net/
  * License:           GPL-2.0+
@@ -25,7 +25,7 @@ if ( ! class_exists( 'Permalink_Manager_Class' ) ) {
 	// Define the directories used to load plugin files.
 	define( 'PERMALINK_MANAGER_PLUGIN_NAME', 'Permalink Manager' );
 	define( 'PERMALINK_MANAGER_PLUGIN_SLUG', 'permalink-manager' );
-	define( 'PERMALINK_MANAGER_VERSION', '2.7.0' );
+	define( 'PERMALINK_MANAGER_VERSION', '2.7.1' );
 	define( 'PERMALINK_MANAGER_FILE', __FILE__ );
 	define( 'PERMALINK_MANAGER_DIR', untrailingslashit( dirname( __FILE__ ) ) );
 	define( 'PERMALINK_MANAGER_BASENAME', plugin_basename( __FILE__ ) );
@@ -221,13 +221,21 @@ if ( ! class_exists( 'Permalink_Manager_Class' ) ) {
 				'licence'        => array()
 			) );
 
-			// Check if settings array is empty
-			$settings_empty = empty( $settings );
+			// The option saved in the database may be malformed
+			if ( ! is_array( $settings ) ) {
+				$settings = array();
+			}
 
-			// Apply the default settings (if empty values) in all settings sections
+			// Apply default settings where values are missing.
 			foreach ( $default_settings as $group_name => $fields ) {
+				// Each settings group must be an array, otherwise restore its default values
+				if ( isset( $settings[ $group_name ] ) && ! is_array( $settings[ $group_name ] ) ) {
+					$settings[ $group_name ] = $fields;
+					continue;
+				}
+
 				foreach ( $fields as $field_name => $field ) {
-					if ( $settings_empty || ( ! isset( $settings[ $group_name ][ $field_name ] ) && strpos( $field_name, 'partial_disable' ) === false ) ) {
+					if ( empty( $settings ) || ( ! isset( $settings[ $group_name ][ $field_name ] ) && strpos( $field_name, 'partial_disable' ) === false ) ) {
 						$settings[ $group_name ][ $field_name ] = $field;
 					}
 				}

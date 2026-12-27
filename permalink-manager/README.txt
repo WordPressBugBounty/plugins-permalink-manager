@@ -7,7 +7,7 @@ Tags: permalinks, custom permalinks, permalink, woocommerce permalinks, custom p
 Requires at least: 5.3.0
 Requires PHP: 5.4
 Tested up to: 7.2
-Stable tag: 2.7.0
+Stable tag: 2.7.1
 
 Permalink Manager extends WordPress’s native permalink settings, giving you more control over URL structures for custom post types and taxonomies.
 
@@ -40,9 +40,9 @@ The free version includes all the essential features. Permalink Manager Pro adds
 * **Full WooCommerce Support**<br/>Permalink Manager Pro may be used to change the URL addresses of WooCommerce products, tags, categories, and attributes. For example, you can [remove /product/ and /product-category/ from WooCommerce URLs](https://permalinkmanager.pro/docs/tutorials/remove-product-category-woocommerce-urls/?utm_source=wordpressorg&utm_medium=readme) or [add SKUs to product permalinks](https://permalinkmanager.pro/docs/woocommerce/sku-product-permalinks/?utm_source=wordpressorg&utm_medium=readme).
 * **Custom Fields Support**<br/>[Add custom field values to your URLs](https://permalinkmanager.pro/docs/tutorials/how-to-use-custom-fields-inside-wordpress-permalinks/?utm_source=wordpressorg&utm_medium=readme) from ACF and other custom field plugins, with no coding required.
 * **Extra Redirects**<br/>Define extra redirects (aliases) for any post, page, or term. Additionally, you may assign a redirect URL to each post/term, which will take users to any external URL address.
-* **REST API**<br/>[Read and update custom permalinks and redirects](https://permalinkmanager.pro/docs/developer/rest-api-support/?utm_source=wordpressorg&utm_medium=readme) through the WordPress REST API.
-* **WP-CLI**<br/>[Read, edit and regenerate custom permalinks from the command line](https://permalinkmanager.pro/docs/developer/wp-cli-support/?utm_source=wordpressorg&utm_medium=readme) with the `wp permalink-manager` command.
-* **AI Agents (Abilities API)**<br/>Let AI assistants such as Claude or ChatGPT look up, change and regenerate permalinks through the [WordPress 6.9 Abilities API](https://permalinkmanager.pro/docs/developer/abilities-api/?utm_source=wordpressorg&utm_medium=readme) and the MCP Adapter plugin.
+* **REST API**<br/>Get and update custom permalinks and redirects through [REST API](https://permalinkmanager.pro/docs/developer/rest-api-support/?utm_source=wordpressorg&utm_medium=readme).
+* **WP-CLI**<br/>Manage, edit and regenerate custom permalinks from the [command line](https://permalinkmanager.pro/docs/developer/wp-cli-support/?utm_source=wordpressorg&utm_medium=readme) with the `wp permalink-manager` command.
+* **AI Agents (Abilities API)**<br/>Allow Claude, ChatGPT and other AI assistants to list, customize and bulk-update permalinks through the [WordPress Abilities API](https://permalinkmanager.pro/docs/developer/abilities-api/?utm_source=wordpressorg&utm_medium=readme) and MCP Adapter plugins.
 
 == Installation ==
 
@@ -94,6 +94,9 @@ It is because Permalink Manager overwrites one of the core WordPress functionali
 8.	Permalink Manager settings.
 
 == Changelog ==
+
+= 2.7.1 (December 27, 2026) =
+* Security - Added an extra auth check and improved validation for "Screen Options"
 
 = 2.7.0 (December 20, 2026) =
 * Fix - Improved support for REGEX formulas with backslashes (e.g. "#^blog/\d+#") in "Find & replace" tool
